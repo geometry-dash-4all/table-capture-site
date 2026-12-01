@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Table Capture: Web Table to CSV — Safari Table Scraper, Excel &amp; Sheets</title>
+  <meta name="description" content="Extract HTML tables, ARIA grids, and repeating card grids in Safari with 1 click. Copy TSV for Excel, Numbers &amp; Google Sheets or export CSV, JSON, and Markdown locally." />
+  <link rel="canonical" href="https://geometry-dash-4all.github.io/table-capture-site/" />
+  <meta property="og:title" content="Table Capture: Web Table to CSV for Safari" />
+  <meta property="og:description" content="1-click HTML &amp; ARIA table extraction in Safari on Mac, iPhone, and iPad. Copy TSV for Excel/Sheets or export CSV, JSON, and GFM Markdown 100% on-device." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://geometry-dash-4all.github.io/table-capture-site/" />
+  <meta property="og:image" content="https://geometry-dash-4all.github.io/table-capture-site/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Table Capture: Web Table to CSV for Safari" />
+  <meta name="twitter:image" content="https://geometry-dash-4all.github.io/table-capture-site/og-image.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Table Capture: Web Table CSV",
+    "operatingSystem": "macOS, iOS, iPadOS",
+    "applicationCategory": "ProductivityApplication",
+    "softwareVersion": "1.0.0",
+    "offers": {
+      "@type": "Offer",
+      "price": "2.99",
+      "priceCurrency": "USD"
+    },
+    "url": "https://geometry-dash-4all.github.io/table-capture-site/",
+    "image": "https://geometry-dash-4all.github.io/table-capture-site/og-image.png",
+    "description": "100% on-device Safari Web Extension and native Table Workbench Companion App for capturing HTML tables (with colspan/rowspan expansion), ARIA grids, and repeating card grids into CSV, TSV, JSON, and Markdown."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does Table Capture handle merged colspan and rowspan headers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Table Capture builds a 2D occupancy grid when scanning every HTML table and ARIA grid, expanding colspan and rowspan cells accurately so downstream columns never shift."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I paste captured tables directly into Excel, Numbers, or Google Sheets?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Click Copy TSV (Sheets) in the popup or Workbench. Tab-separated values paste directly into Excel, Apple Numbers, and Google Sheets with every cell aligned to its exact column."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Table Capture upload webpage data to external servers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Never. All DOM scanning, row/column transposing, currency cleaning, and CSV/TSV/JSON/Markdown exports run 100% on-device with Data Not Collected privacy."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="nav-brand" href="index.html">
+        <img src="icon.png" alt="Table Capture icon" />
+        <span>Table Capture</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#live-demo">Live Converter</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pill">v1.0.0 • Safari Web Extension • Mac, iPhone &amp; iPad</div>
+      <h1>Capture Any Web Table to CSV, TSV, JSON &amp; Markdown in Safari</h1>
+      <p class="lead">
+        Table Capture discovers HTML <code>&lt;table&gt;</code> elements (resolving <code>colspan</code> &amp; <code>rowspan</code> cleanly), ARIA <code>[role="table"]</code> / <code>[role="grid"]</code> grids, and repeating card grids — ready to copy straight into Excel, Apple Numbers, or Google Sheets in one click.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="support.html#install">Set Up in Safari</a>
+        <a class="btn secondary" href="#live-demo">Try Live Table Converter</a>
+      </div>
+      <div class="trust-bar">
+        <span>✓ 100% On-Device Processing</span>
+        <span>✓ Data Not Collected</span>
+        <span>✓ One-Time Universal Purchase</span>
+        <span>✓ 8 Languages Localized</span>
+      </div>
+    </section>
+
+    <section class="showcase-grid" aria-label="App and Extension Screenshots">
+      <figure class="card showcase-figure">
+        <img src="assets/preview-1.jpg" alt="Table Capture Safari popup highlighting and selecting tables on a webpage" loading="lazy" />
+        <figcaption>On-Page Table Picker: Emerald Hover Highlight &amp; Instant Row×Col Discovery</figcaption>
+      </figure>
+      <figure class="card showcase-figure">
+        <img src="assets/preview-2.jpg" alt="Table Capture Dark Mode Preview and Export tabs" loading="lazy" />
+        <figcaption>Live Preview &amp; Clean Export: Transpose, Currency Cleaning &amp; UTF-8 BOM CSV</figcaption>
+      </figure>
+      <figure class="card showcase-figure">
+        <img src="assets/preview-3.jpg" alt="Table Capture Native SwiftUI Table Workbench App on iPad and iPhone" loading="lazy" />
+        <figcaption>Native Table Workbench &amp; Saved History Companion App for Mac, iPhone &amp; iPad</figcaption>
+      </figure>
+    </section>
+
+    <div id="features" class="section-head">
+      <h2>Six Spreadsheet Workflows Built Natively for Safari</h2>
+      <p>Fast, accurate, zero-tracking table extraction designed for macOS, iOS, and iPadOS Safari.</p>
+    </div>
+
+    <section class="grid-3">
+      <article class="card">
+        <div class="card-icon">⊞</div>
+        <h3><code>colspan</code> &amp; <code>rowspan</code> Grid Engine</h3>
+        <p>Expands merged headers and multi-row cells into a uniform 2D matrix so columns never drift or shift when pasted into spreadsheets.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">▤</div>
+        <h3>ARIA Grids &amp; Card Lists</h3>
+        <p>Captures modern <code>[role="table"]</code> and <code>[role="grid"]</code> components, specification <code>&lt;dl&gt;</code> lists, and repeating leaderboard or pricing cards.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">⌖</div>
+        <h3>Interactive On-Page Picker</h3>
+        <p>Hover any table in the popup or click <strong>Highlight &amp; Pick on Page</strong> to outline live tables in emerald green with exact row and column badges.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">⇄</div>
+        <h3>Transpose, Filter &amp; Sort</h3>
+        <p>Flip rows ↔ columns, toggle first-row headers, exclude unwanted columns via checkboxes, and sort numerically or alphabetically before export.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🧹</div>
+        <h3>Currency &amp; Formula Guard</h3>
+        <p>Strip currency symbols and thousands commas (<code>$1,299.00</code> → <code>1299.00</code>), skip blank footer rows, and protect against CSV formula injection.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">◫</div>
+        <h3>Native Table Workbench App</h3>
+        <p>Includes a universal SwiftUI Companion App with sample datasets, HTML/CSV paste import, Saved History, and native <code>.csv</code> / <code>.tsv</code> / <code>.json</code> / <code>.md</code> export.</p>
+      </article>
+    </section>
+
+    <section id="live-demo" class="tool-box">
+      <div class="tool-head">
+        <div>
+          <h2>Interactive Live HTML Table → CSV / TSV / JSON / Markdown Converter</h2>
+          <p style="margin:0;color:var(--muted);">Paste any HTML <code>&lt;table&gt;</code> with <code>colspan</code>/<code>rowspan</code> or currency values, toggle Transpose or Clean Numbers, and inspect instant output.</p>
+        </div>
+        <a class="btn secondary sm" href="support.html#install">Safari Setup Guide →</a>
+      </div>
+
+      <div class="tool-split">
+        <div class="tool-panel">
+          <h3>1. HTML Table Input</h3>
+          <div class="tool-field">
+            <label for="htmlTableInput">Raw &lt;table&gt; Markup</label>
+            <textarea id="htmlTableInput" rows="7" spellcheck="false"><table>
+  <thead>
+    <tr><th rowspan="2">Plan</th><th colspan="2">Annual Pricing</th></tr>
+    <tr><th>Price</th><th>Seats</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Starter</td><td>$29.00</td><td>1</td></tr>
+    <tr><td>Growth</td><td>$149.00</td><td>5</td></tr>
+    <tr><td>Enterprise</td><td>$1,299.00</td><td>100</td></tr>
+  </tbody>
+</table></textarea>
+          </div>
+          <div class="preset-row">
+            <button type="button" class="chip-btn" id="btnPresetSpan">Colspan / Rowspan</button>
+            <button type="button" class="chip-btn" id="btnPresetSales">Quarterly Sales</button>
+            <button type="button" class="chip-btn" id="btnDemoTranspose">Transpose: Off</button>
+            <button type="button" class="chip-btn" id="btnDemoClean">Clean Numbers: Off</button>
+          </div>
+        </div>
+
+        <div class="tool-panel">
+          <h3>2. Converted Output</h3>
+          <div class="preset-row" id="formatTabs">
+            <button type="button" class="chip-btn active" data-fmt="csv">CSV</button>
+            <button type="button" class="chip-btn" data-fmt="tsv">TSV (Sheets)</button>
+            <button type="button" class="chip-btn" data-fmt="json">JSON</button>
+            <button type="button" class="chip-btn" data-fmt="md">Markdown</button>
+          </div>
+          <div class="tool-out" id="tableConvOut">Converting table…</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <section class="faq-grid">
+      <div class="card">
+        <h3>Does Table Capture work with merged cells?</h3>
+        <p>Yes. Both the Safari extension and live converter resolve <code>colspan</code> and <code>rowspan</code> attributes into an aligned 2D matrix so columns never shift.</p>
+      </div>
+      <div class="card">
+        <h3>Which spreadsheet apps work with Copy TSV?</h3>
+        <p>Tab-separated values paste cleanly into Microsoft Excel, Apple Numbers, Google Sheets, and Notion without splitting cells on commas.</p>
+      </div>
+      <div class="card">
+        <h3>How is Table Capture licensed?</h3>
+        <p>Table Capture: Web Table CSV is a one-time Universal Purchase covering macOS, iOS, and iPadOS with every feature included.</p>
+      </div>
+    </section>
+
+    <footer class="site">
+      <div>
+        <a href="index.html">Home</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+      <div>© 2026 Table Capture: Web Table CSV.</div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const inputEl = document.getElementById('htmlTableInput');
+      const outEl = document.getElementById('tableConvOut');
+      const btnTranspose = document.getElementById('btnDemoTranspose');
+      const btnClean = document.getElementById('btnDemoClean');
+
+      let activeFormat = 'csv';
+      let useTranspose = false;
+      let useClean = false;
+
+      const PRESET_SPAN = `<table>
+  <thead>
+    <tr><th rowspan="2">Plan</th><th colspan="2">Annual Pricing</th></tr>
+    <tr><th>Price</th><th>Seats</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Starter</td><td>$29.00</td><td>1</td></tr>
+    <tr><td>Growth</td><td>$149.00</td><td>5</td></tr>
+    <tr><td>Enterprise</td><td>$1,299.00</td><td>100</td></tr>
+  </tbody>
+</table>`;
+
+      const PRESET_SALES = `<table>
+  <tr><th>Region</th><th>Q1 Revenue</th><th>Q2 Revenue</th><th>YoY</th></tr>
+  <tr><td>North America</td><td>$124,500.00</td><td>$138,200.00</td><td>+22.4%</td></tr>
+  <tr><td>Europe</td><td>$86,100.00</td><td>$91,450.00</td><td>+18.1%</td></tr>
+  <tr><td>Asia Pacific</td><td>$64,800.00</td><td>$74,200.00</td><td>+31.6%</td></tr>
+</table>`;
+
+      function cleanText(s) {
+        return String(s || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function cleanNum(raw) {
+        const t = cleanText(raw);
+        if (!t) return '';
+        let w = t;
+        let neg = false;
+        if (/^\(.*\)$/.test(w)) { neg = true; w = w.slice(1, -1).trim(); }
+        if (w.startsWith('-')) { neg = true; w = w.slice(1).trim(); }
+        w = w.replace(/^(?:US\$|USD|EUR|GBP|[$€£¥₹₩₫])\s*/i, '').trim();
+        if (/^\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(w) || /^\d+(?:\.\d+)?$/.test(w)) {
+          return (neg ? '-' : '') + w.replace(/,/g, '');
+        }
+        return t;
+      }
+
+      function parseTableHtml(html) {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const tbl = doc.querySelector('table');
+        if (!tbl) return [];
+        const trs = Array.from(tbl.querySelectorAll('tr'));
+        const grid = [];
+        const occ = [];
+        let maxC = 0;
+        const ensure = (r) => { while (grid.length <= r) { grid.push([]); occ.push([]); } };
+        trs.forEach((tr, r) => {
+          ensure(r);
+          let col = 0;
+          Array.from(tr.children).filter((c) => c.tagName === 'TD' || c.tagName === 'TH').forEach((cell) => {
+            while (occ[r][col]) col += 1;
+            const rs = Math.max(1, parseInt(cell.getAttribute('rowspan') || '1', 10) || 1);
+            const cs = Math.max(1, parseInt(cell.getAttribute('colspan') || '1', 10) || 1);
+            const txt = cleanText(cell.textContent);
+            for (let dr = 0; dr < rs; dr += 1) {
+              ensure(r + dr);
+              for (let dc = 0; dc < cs; dc += 1) {
+                occ[r + dr][col + dc] = true;
+                grid[r + dr][col + dc] = txt;
+                if (col + dc + 1 > maxC) maxC = col + dc + 1;
+              }
+            }
+            col += cs;
+          });
+        });
+        return grid.map((r) => Array.from({ length: maxC }, (_, i) => r[i] || ''));
+      }
+
+      function transpose(rows) {
+        if (!rows.length) return [];
+        const cols = rows[0].length;
+        return Array.from({ length: cols }, (_, c) => rows.map((r) => r[c] || ''));
+      }
+
+      function render() {
+        let rows = parseTableHtml(inputEl.value);
+        if (!rows.length) {
+          outEl.innerHTML = '<span class="tone-danger">Paste a valid &lt;table&gt;...&lt;/table&gt; element to convert.</span>';
+          return;
+        }
+        if (useTranspose) rows = transpose(rows);
+        if (useClean) {
+          rows = rows.map((r, i) => (i === 0 ? r : r.map(cleanNum)));
+        }
+
+        if (activeFormat === 'csv') {
+          outEl.textContent = rows
+            .map((r) =>
+              r
+                .map((c) => (/[",\n\r]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c))
+                .join(',')
+            )
+            .join('\n');
+        } else if (activeFormat === 'tsv') {
+          outEl.textContent = rows.map((r) => r.join('\t')).join('\n');
+        } else if (activeFormat === 'json') {
+          const keys = rows[0].map((h, i) => h || `column_${i + 1}`);
+          const objs = rows.slice(1).map((r) => {
+            const o = {};
+            keys.forEach((k, i) => { o[k] = r[i] || ''; });
+            return o;
+          });
+          outEl.textContent = JSON.stringify(objs, null, 2);
+        } else if (activeFormat === 'md') {
+          const esc = (v) => String(v).replace(/\|/g, '\\|');
+          const lines = [
+            '| ' + rows[0].map(esc).join(' | ') + ' |',
+            '| ' + rows[0].map(() => '---').join(' | ') + ' |',
+            ...rows.slice(1).map((r) => '| ' + r.map(esc).join(' | ') + ' |'),
+          ];
+          outEl.textContent = lines.join('\n');
+        }
+      }
+
+      inputEl.addEventListener('input', render);
+      document.getElementById('btnPresetSpan').addEventListener('click', () => {
+        inputEl.value = PRESET_SPAN;
+        render();
+      });
+      document.getElementById('btnPresetSales').addEventListener('click', () => {
+        inputEl.value = PRESET_SALES;
+        render();
+      });
+      btnTranspose.addEventListener('click', () => {
+        useTranspose = !useTranspose;
+        btnTranspose.classList.toggle('active', useTranspose);
+        btnTranspose.textContent = `Transpose: ${useTranspose ? 'On' : 'Off'}`;
+        render();
+      });
+      btnClean.addEventListener('click', () => {
+        useClean = !useClean;
+        btnClean.classList.toggle('active', useClean);
+        btnClean.textContent = `Clean Numbers: ${useClean ? 'On' : 'Off'}`;
+        render();
+      });
+      document.querySelectorAll('#formatTabs [data-fmt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFormat = btn.getAttribute('data-fmt');
+          document.querySelectorAll('#formatTabs [data-fmt]').forEach((b) => {
+            b.classList.toggle('active', b === btn);
+          });
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
